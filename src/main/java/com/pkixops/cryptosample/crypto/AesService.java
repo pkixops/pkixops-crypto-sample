@@ -48,7 +48,7 @@ public class AesService {
             return new EncryptedPayload(
                     Base64.getEncoder().encodeToString(iv),
                     Base64.getEncoder().encodeToString(cipherText));
-        } catch (GeneralSecurityException | IllegalArgumentException e) {
+        } catch (GeneralSecurityException | RuntimeException e) {
             throw new IllegalArgumentException("AES 암호화 실패: " + e.getMessage(), e);
         }
     }
@@ -61,7 +61,7 @@ public class AesService {
             Cipher cipher = Cipher.getInstance(TRANSFORMATION);
             cipher.init(Cipher.DECRYPT_MODE, key, new GCMParameterSpec(GCM_TAG_LENGTH_BITS, iv));
             return new String(cipher.doFinal(cipherText), StandardCharsets.UTF_8);
-        } catch (GeneralSecurityException | IllegalArgumentException e) {
+        } catch (GeneralSecurityException | RuntimeException e) {
             throw new IllegalArgumentException("AES 복호화 실패(키·IV·암호문을 확인하세요): " + e.getMessage(), e);
         }
     }

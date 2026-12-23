@@ -47,7 +47,7 @@ public class RsaService {
             cipher.init(Cipher.ENCRYPT_MODE, publicKey);
             byte[] cipherText = cipher.doFinal(plainText.getBytes(StandardCharsets.UTF_8));
             return Base64.getEncoder().encodeToString(cipherText);
-        } catch (GeneralSecurityException | IllegalArgumentException e) {
+        } catch (GeneralSecurityException | RuntimeException e) {
             throw new IllegalArgumentException(
                     "RSA 암호화 실패(평문이 키 크기에 비해 너무 길 수 있습니다): " + e.getMessage(), e);
         }
@@ -61,7 +61,7 @@ public class RsaService {
             cipher.init(Cipher.DECRYPT_MODE, privateKey);
             byte[] plain = cipher.doFinal(Base64.getDecoder().decode(cipherTextBase64));
             return new String(plain, StandardCharsets.UTF_8);
-        } catch (GeneralSecurityException | IllegalArgumentException e) {
+        } catch (GeneralSecurityException | RuntimeException e) {
             throw new IllegalArgumentException("RSA 복호화 실패(개인키·암호문을 확인하세요): " + e.getMessage(), e);
         }
     }

@@ -46,7 +46,7 @@ public class EcdsaService {
             signature.initSign(privateKey);
             signature.update(message.getBytes(StandardCharsets.UTF_8));
             return Base64.getEncoder().encodeToString(signature.sign());
-        } catch (GeneralSecurityException | IllegalArgumentException e) {
+        } catch (GeneralSecurityException | RuntimeException e) {
             throw new IllegalArgumentException("서명 실패(개인키를 확인하세요): " + e.getMessage(), e);
         }
     }
@@ -59,7 +59,7 @@ public class EcdsaService {
             signature.initVerify(publicKey);
             signature.update(message.getBytes(StandardCharsets.UTF_8));
             return signature.verify(Base64.getDecoder().decode(signatureBase64));
-        } catch (GeneralSecurityException | IllegalArgumentException e) {
+        } catch (GeneralSecurityException | RuntimeException e) {
             throw new IllegalArgumentException("검증 실패(공개키·서명·원문을 확인하세요): " + e.getMessage(), e);
         }
     }

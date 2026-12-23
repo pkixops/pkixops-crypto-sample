@@ -57,7 +57,7 @@ public class HybridEncryptionService {
                     Base64.getEncoder().encodeToString(encryptedKey),
                     Base64.getEncoder().encodeToString(iv),
                     Base64.getEncoder().encodeToString(cipherText));
-        } catch (GeneralSecurityException | IllegalArgumentException e) {
+        } catch (GeneralSecurityException | RuntimeException e) {
             throw new IllegalArgumentException("하이브리드 암호화 실패: " + e.getMessage(), e);
         }
     }
@@ -78,7 +78,7 @@ public class HybridEncryptionService {
             aesCipher.init(Cipher.DECRYPT_MODE, aesKey, new GCMParameterSpec(GCM_TAG_LENGTH_BITS, iv));
             byte[] plain = aesCipher.doFinal(Base64.getDecoder().decode(cipherTextBase64));
             return new String(plain, StandardCharsets.UTF_8);
-        } catch (GeneralSecurityException | IllegalArgumentException e) {
+        } catch (GeneralSecurityException | RuntimeException e) {
             throw new IllegalArgumentException("하이브리드 복호화 실패(개인키·암호화된 키·IV·암호문을 확인하세요): "
                     + e.getMessage(), e);
         }
