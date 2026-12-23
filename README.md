@@ -1,55 +1,57 @@
 # pkixops-crypto-sample
 
-Spring Boot 4.2.1 + Maven + Thymeleaf 기반 암호 알고리즘 테스트 벤치. 좌측 사이드바에서 JCA(JDK 내장) / Bouncy Castle / PQC / pkixops-crypto-core / JDK Migration / U2L 여섯 묶음을 골라 우측에서 바로 돌려본다.
+A cryptography algorithm test bench built with Spring Boot 4.2.1 + Maven + Thymeleaf. Pick one of six
+groups — JCA (JDK built-in) / Bouncy Castle / PQC / pkixops-crypto-core / JDK Migration / U2L — from the
+sidebar and try it out right in the browser.
 
-![홈 화면](docs/images/home.png)
+![Home screen](docs/images/home.png)
 
-## 요구 사항
-- Java 21 이상 (Maven 설치는 필요 없음 — 포함된 Maven Wrapper가 Apache Maven 3.10.2를 자동으로 받아 사용). `java -version`/`JAVA_HOME`이 21 미만이면 클래스 로딩에서 바로 실패하니, 여러 JDK가 설치돼 있다면 `JAVA_HOME`을 21 이상으로 맞추고 실행한다.
-- [pkixops-crypto-core](https://github.com/pkixops/pkixops-crypto-core) — SEED 네이티브(C/JNI) 구현체. Maven Central에 올라가 있지 않아 **먼저 로컬에 설치해야** 이 프로젝트가 빌드된다(현재 OS/아키텍처용 네이티브 라이브러리만 빌드되어 포함됨 — 로컬 실행용으로는 충분).
+## Requirements
+- Java 21 or later (no Maven installation needed — the bundled Maven Wrapper fetches Apache Maven 3.10.2 automatically). If `java -version`/`JAVA_HOME` is below 21, class loading fails immediately, so if you have multiple JDKs installed, point `JAVA_HOME` at 21 or later before running.
+- [pkixops-crypto-core](https://github.com/pkixops/pkixops-crypto-core) — the native (C/JNI) SEED implementation. It isn't on Maven Central, so **you must install it locally first** for this project to build (only the native library for your current OS/architecture gets built and bundled — that's enough for local runs).
   ```bash
   git clone https://github.com/pkixops/pkixops-crypto-core.git
   cd pkixops-crypto-core
-  ./mvnw -q clean install   # CMake 필요 — 로컬 ~/.m2 에 설치
+  ./mvnw -q clean install   # requires CMake — installs into your local ~/.m2
   ```
 
-## 실행
+## Run
 ```bash
 # Windows
 mvnw.cmd spring-boot:run
 # macOS / Linux
 ./mvnw spring-boot:run
 ```
-브라우저에서 http://localhost:9999 를 연다.
+Open http://localhost:9999 in a browser.
 
-## 테스트 / 빌드
+## Test / build
 ```bash
-./mvnw test              # 테스트
-./mvnw clean package      # target/crypto-sample-0.0.1-SNAPSHOT.jar 생성
+./mvnw test              # run tests
+./mvnw clean package      # produces target/crypto-sample-0.0.1-SNAPSHOT.jar
 ```
 
-## 구성
-| 경로 | 내용 |
+## Layout
+| Path | Contents |
 |---|---|
-| `pom.xml` | Spring Boot 4.2.1 parent, 의존성(web, thymeleaf, bcprov-jdk18on, crypto-core, test) |
-| `PkixopsCryptoSampleApplication` | 시작 클래스 |
-| `web/HomeController` | `/` — 전체 알고리즘 목록 홈 |
-| `web/Base64Controller`, `Base58Controller`, `ShaController`, `AesController`, `EcdsaController`, `RsaController`, `HybridController` | JCA(JDK 내장) 알고리즘별 화면 처리 |
-| `crypto/*Service` | JCA 알고리즘 로직(JDK 내장 JCA만 사용) |
-| `bc/BcProviderConfig` | BouncyCastleProvider 등록 |
-| `bc/SeedCipherService`, `BcHashService`, `ElGamalService`, `BcEcdsaService` | Bouncy Castle 알고리즘 로직(JDK 기본 provider에 없는 것들) |
-| `web/bc/*Controller` | Bouncy Castle 알고리즘별 화면 처리 |
-| `nativecore/NativeSeedService` | `pkixops-crypto-core`의 C/JNI SEED를 감싼 서비스 |
-| `web/nativecore/NativeSeedCompareController` | `/native/seed-compare` — 같은 키·IV로 BouncyCastle SEED와 네이티브 SEED를 둘 다 돌려 비교 |
-| `web/MigrationController` | `/migration` — Java 8 → 21 비교 설명 화면 |
-| `templates/*.html`, `templates/bc/*.html` | 알고리즘별 Thymeleaf 화면 1장씩 |
-| `templates/fragments/layout.html` | 공통 상단바(`topbar`) + 좌측 사이드바(`sidebar`) 프래그먼트 |
-| `static/css/style.css` | 화면 스타일 |
+| `pom.xml` | Spring Boot 4.2.1 parent, dependencies (web, thymeleaf, bcprov-jdk18on, crypto-core, test) |
+| `PkixopsCryptoSampleApplication` | Entry point class |
+| `web/HomeController` | `/` — home page listing all algorithms |
+| `web/Base64Controller`, `Base58Controller`, `ShaController`, `AesController`, `EcdsaController`, `RsaController`, `HybridController` | Screens for each JCA (JDK built-in) algorithm |
+| `crypto/*Service` | JCA algorithm logic (uses only the JDK's built-in JCA) |
+| `bc/BcProviderConfig` | Registers the BouncyCastleProvider |
+| `bc/SeedCipherService`, `BcHashService`, `ElGamalService`, `BcEcdsaService` | Bouncy Castle algorithm logic (algorithms the JDK's default provider doesn't have) |
+| `web/bc/*Controller` | Screens for each Bouncy Castle algorithm |
+| `nativecore/NativeSeedService` | Service wrapping `pkixops-crypto-core`'s C/JNI SEED |
+| `web/nativecore/NativeSeedCompareController` | `/native/seed-compare` — runs BouncyCastle SEED and the native SEED with the same key/IV and compares them |
+| `web/MigrationController` | `/migration` — Java 8 vs 21 comparison/explanation screen |
+| `templates/*.html`, `templates/bc/*.html` | One Thymeleaf screen per algorithm |
+| `templates/fragments/layout.html` | Shared top bar (`topbar`) + left sidebar (`sidebar`) fragments |
+| `static/css/style.css` | Screen styling |
 
-Base58은 JDK에 내장 API가 없어 비트코인 스타일(체크섬 없음, 0/O·I/l 제외)로 직접 구현했다. AES는 GCM(인증 암호화, 매 호출마다 새 IV), RSA는 OAEP(SHA-256) 패딩을 쓴다. Hybrid는 데이터를 AES-GCM으로, 그 AES 키만 RSA-OAEP로 감싸는 TLS식 패턴이다. SEED(한국 국가표준)·RIPEMD160·Whirlpool·ElGamal은 JDK 기본 provider에 아예 없고, ECDSA(Brainpool)는 JDK 기본 provider(SunEC)가 모르는 곡선이라 모두 Bouncy Castle로 돌린다. 학습·테스트용 샘플이므로 운영 비밀키를 입력하지 않는다.
+Base58 has no built-in JDK API, so it's implemented directly in Bitcoin style (no checksum, excludes 0/O and I/l). AES uses GCM (authenticated encryption, a fresh IV every call); RSA uses OAEP (SHA-256) padding. Hybrid encrypts data with AES-GCM and wraps only the AES key with RSA-OAEP — the same pattern TLS uses. SEED (Korea's national standard), RIPEMD160, Whirlpool, and ElGamal aren't in the JDK's default provider at all, and ECDSA (Brainpool) uses a curve the JDK's default provider (SunEC) doesn't know, so all of these run on Bouncy Castle. This is a learning/testing sample — don't enter production secrets.
 
-## 예제: Java 8 → Java 21 마이그레이션
-[examples/java8-to-java21-migration](examples/java8-to-java21-migration)에 Java 8 스타일 코드와 Java 21로 다시 짠 코드를 나란히 둔 예제가 있다. 메인 앱(Java 21)과는 독립된 모듈이다 — 자세한 내용은 그 안의 README 참고.
+## Example: Java 8 → Java 21 migration
+[examples/java8-to-java21-migration](examples/java8-to-java21-migration) has an example with Java 8-style code sitting side by side with the same feature rewritten in Java 21 style. It's a module independent of the main app (Java 21) — see the README inside it for details.
 
-## 라이선스
+## License
 [Apache License 2.0](LICENSE) (Copyright 2026 TaeHeun Lee)
