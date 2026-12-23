@@ -28,7 +28,7 @@ a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; }
 code, .mono { font-family: var(--mono); font-size: 12.5px; word-break: break-all; }
 
-/* 상단바는 nsatt 화면 참고 — 테마와 무관하게 항상 짙은 남색 고정 */
+/* 상단바는 테마와 무관하게 항상 짙은 남색 고정 */
 .nav { background: #121a26; border-bottom: 1px solid #121a26; padding: 0 24px; }
 .nav-inner { max-width: 1100px; margin: 0 auto; display: flex; align-items: center; gap: 18px; height: 56px; flex-wrap: wrap; }
 .brand { color: #fff; font-weight: 700; font-size: 15px; }
