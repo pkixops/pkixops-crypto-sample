@@ -3,7 +3,7 @@
 Spring Boot 4.2.1 + Maven + Thymeleaf 기반 암호 알고리즘 테스트 벤치. Base64, Base58, SHA, AES, ECDSA, RSA, Hybrid(RSA+AES) 암호화를 화면에서 바로 돌려본다.
 
 ## 요구 사항
-- Java 25 이상 (Maven 설치는 필요 없음 — 포함된 Maven Wrapper가 Apache Maven 3.10.2를 자동으로 받아 사용)
+- Java 17 이상 (Maven 설치는 필요 없음 — 포함된 Maven Wrapper가 Apache Maven 3.10.2를 자동으로 받아 사용)
 
 ## 실행
 ```bash
