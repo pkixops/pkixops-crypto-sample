@@ -15,10 +15,16 @@
 	<description>PKIXOps Crypto Sample - cryptography algorithm test bench</description>
 	<url/>
 	<licenses>
-		<license/>
+		<license>
+			<name>Apache License, Version 2.0</name>
+			<url>https://www.apache.org/licenses/LICENSE-2.0.txt</url>
+		</license>
 	</licenses>
 	<developers>
-		<developer/>
+		<developer>
+			<name>TaeHeun Lee</name>
+			<email>nixstory@gmail.com</email>
+		</developer>
 	</developers>
 	<scm>
 		<connection/>
@@ -48,6 +54,11 @@
 			<groupId>org.bouncycastle</groupId>
 			<artifactId>bcprov-jdk18on</artifactId>
 			<version>1.87</version>
+		</dependency>
+		<dependency>
+			<groupId>com.pkixops</groupId>
+			<artifactId>crypto-core</artifactId>
+			<version>0.0.1-SNAPSHOT</version>
 		</dependency>
 
 		<dependency>

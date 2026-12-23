@@ -80,6 +80,15 @@
       </a>
     </div>
 
+    <h2 style="margin-top:28px" th:text="#{nav.group.native}">pkixops-crypto-core</h2>
+    <p class="sub" th:text="#{index.native.subtitle}">설명</p>
+    <div class="grid">
+      <a class="card card-link" th:href="@{/native/seed-compare}">
+        <h3 th:text="#{nav.native.seedcompare}">SEED 비교</h3>
+        <p th:text="#{index.native.seedcompare.desc}">설명</p>
+      </a>
+    </div>
+
     <h2 style="margin-top:28px" th:text="#{nav.group.migration}">JDK Migration</h2>
     <div class="grid">
       <a class="card card-link" th:href="@{/migration}">

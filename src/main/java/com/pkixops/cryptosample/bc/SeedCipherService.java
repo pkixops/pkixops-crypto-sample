@@ -25,6 +25,8 @@ public class SeedCipherService {
 
     public record EncryptedPayload(String ivBase64, String cipherTextBase64) {}
 
+    public record KeyAndIv(String keyBase64, String ivBase64) {}
+
     public String generateKey() {
         try {
             KeyGenerator keyGenerator = KeyGenerator.getInstance("SEED", BcProviderConfig.PROVIDER);
@@ -32,6 +34,30 @@ public class SeedCipherService {
             return Base64.getEncoder().encodeToString(keyGenerator.generateKey().getEncoded());
         } catch (GeneralSecurityException e) {
             throw new IllegalStateException(e);
+        }
+    }
+
+    /** 네이티브(JNI) 구현과 같은 키·IV로 비교하기 위한 생성 — 키·IV 모두 랜덤 16바이트. */
+    public KeyAndIv generateKeyAndIv() {
+        byte[] key = new byte[IV_LENGTH_BYTES];
+        byte[] iv = new byte[IV_LENGTH_BYTES];
+        SecureRandom random = new SecureRandom();
+        random.nextBytes(key);
+        random.nextBytes(iv);
+        return new KeyAndIv(Base64.getEncoder().encodeToString(key), Base64.getEncoder().encodeToString(iv));
+    }
+
+    /** generate()와 달리 IV를 랜덤으로 만들지 않고 그대로 써서, 다른 구현과 같은 IV로 비교할 수 있게 한다. */
+    public String encryptWithIv(String plainText, String keyBase64, String ivBase64) {
+        try {
+            SecretKey key = decodeKey(keyBase64);
+            byte[] iv = Base64.getDecoder().decode(ivBase64);
+            Cipher cipher = Cipher.getInstance(TRANSFORMATION, BcProviderConfig.PROVIDER);
+            cipher.init(Cipher.ENCRYPT_MODE, key, new IvParameterSpec(iv));
+            byte[] cipherText = cipher.doFinal(plainText.getBytes(StandardCharsets.UTF_8));
+            return Base64.getEncoder().encodeToString(cipherText);
+        } catch (GeneralSecurityException | RuntimeException e) {
+            throw new IllegalArgumentException("SEED 암호화 실패: " + e.getMessage(), e);
         }
     }
 

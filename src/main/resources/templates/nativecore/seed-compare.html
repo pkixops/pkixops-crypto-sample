@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SEED Native vs BouncyCastle - PKIXOps Crypto Sample</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments/layout :: topbar}"></div>
+<div class="app-shell">
+  <div th:replace="~{fragments/layout :: sidebar('native-seedcompare')}"></div>
+  <main class="container">
+    <h1 th:text="#{native.seedcompare.title}">SEED — Native(JNI) vs BouncyCastle</h1>
+    <p class="sub" th:text="#{native.seedcompare.subtitle}">설명</p>
+
+    <div th:if="${error}" class="banner error" th:text="${error}"></div>
+
+    <section class="card">
+      <h2 th:text="#{common.step1_keygen}">1. 키 생성</h2>
+      <form th:action="@{/native/seed-compare/generate-key}" method="post">
+        <button type="submit" th:text="#{native.seedcompare.keygen.button}">키 + IV 생성(128bit)</button>
+      </form>
+      <div class="result" th:if="${keyBase64}">
+        <div class="result-label" th:text="#{bcseed.key.label}">SEED 키 (Base64)</div>
+        <div class="result-value mono" th:text="${keyBase64}"></div>
+      </div>
+      <div class="result" th:if="${ivBase64}">
+        <div class="result-label" th:text="#{common.label.iv}">IV (Base64)</div>
+        <div class="result-value mono" th:text="${ivBase64}"></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 th:text="#{common.step2_encrypt}">2. 암호화</h2>
+      <form th:action="@{/native/seed-compare/encrypt}" method="post">
+        <label for="encPlainText" th:text="#{common.label.plaintext}">원문</label>
+        <textarea id="encPlainText" name="plainText" th:text="${plainText}" th:placeholder="#{common.placeholder.plaintext}"></textarea>
+        <label for="encKey" th:text="#{bcseed.key.label}">SEED 키 (Base64)</label>
+        <input type="text" id="encKey" name="keyBase64" th:value="${keyBase64}" th:placeholder="#{bcseed.key.placeholder}">
+        <label for="encIv" th:text="#{common.label.iv}">IV (Base64)</label>
+        <input type="text" id="encIv" name="ivBase64" th:value="${ivBase64}" th:placeholder="#{common.placeholder.iv}">
+        <button type="submit" th:text="#{common.button.encrypt}">암호화</button>
+      </form>
+      <div th:if="${bcCipherTextBase64}">
+        <div class="result">
+          <div class="result-label" th:text="#{native.seedcompare.result.bc}">BouncyCastle</div>
+          <div class="result-value mono" th:text="${bcCipherTextBase64}"></div>
+        </div>
+        <div class="result">
+          <div class="result-label" th:text="#{native.seedcompare.result.native}">Native (C/JNI)</div>
+          <div class="result-value mono" th:text="${nativeCipherTextBase64}"></div>
+        </div>
+        <div class="result">
+          <div class="result-label" th:text="#{native.seedcompare.result.label}">비교 결과</div>
+          <div class="result-value" th:text="${encryptMatch} ? #{common.result.match} : #{common.result.mismatch}"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 th:text="#{common.step3_decrypt}">3. 복호화</h2>
+      <form th:action="@{/native/seed-compare/decrypt}" method="post">
+        <label for="decCipher" th:text="#{common.label.ciphertext}">암호문 (Base64)</label>
+        <textarea id="decCipher" name="cipherTextBase64" th:text="${cipherTextBase64}" th:placeholder="#{common.placeholder.ciphertext}"></textarea>
+        <label for="decKey" th:text="#{bcseed.key.label}">SEED 키 (Base64)</label>
+        <input type="text" id="decKey" name="keyBase64" th:value="${keyBase64}" th:placeholder="#{bcseed.key.placeholder}">
+        <label for="decIv" th:text="#{common.label.iv}">IV (Base64)</label>
+        <input type="text" id="decIv" name="ivBase64" th:value="${ivBase64}" th:placeholder="#{common.placeholder.iv}">
+        <button type="submit" th:text="#{common.button.decrypt}">복호화</button>
+      </form>
+      <div th:if="${bcPlainText}">
+        <div class="result">
+          <div class="result-label" th:text="#{native.seedcompare.result.bc}">BouncyCastle</div>
+          <div class="result-value mono" th:text="${bcPlainText}"></div>
+        </div>
+        <div class="result">
+          <div class="result-label" th:text="#{native.seedcompare.result.native}">Native (C/JNI)</div>
+          <div class="result-value mono" th:text="${nativePlainText}"></div>
+        </div>
+        <div class="result">
+          <div class="result-label" th:text="#{native.seedcompare.result.label}">비교 결과</div>
+          <div class="result-value" th:text="${decryptMatch} ? #{common.result.match} : #{common.result.mismatch}"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+<footer class="app-footer" th:text="#{common.footer}">footer</footer>
+</body>
+</html>
