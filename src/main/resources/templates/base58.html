@@ -7,20 +7,22 @@
   <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
-<div th:replace="~{fragments/layout :: nav}"></div>
-<main class="container">
+<div th:replace="~{fragments/layout :: topbar}"></div>
+<div class="app-shell">
+  <div th:replace="~{fragments/layout :: sidebar('base58')}"></div>
+  <main class="container">
   <h1>Base58</h1>
-  <p class="sub">비트코인 스타일 Base58(체크섬 없음)로 텍스트를 인코딩·디코딩합니다. 알파벳에서 헷갈리는 0/O, I/l 을 뺍니다.</p>
+  <p class="sub" th:text="#{base58.subtitle}">설명</p>
 
   <div th:if="${error}" class="banner error" th:text="${error}"></div>
 
   <div class="grid">
     <section class="card">
-      <h2>인코딩 (텍스트 → Base58)</h2>
+      <h2 th:text="#{base58.encode.heading}">인코딩</h2>
       <form th:action="@{/base58/encode}" method="post">
-        <label for="plainText">원문</label>
-        <textarea id="plainText" name="plainText" th:text="${plainText}" placeholder="인코딩할 텍스트"></textarea>
-        <button type="submit">인코딩</button>
+        <label for="plainText" th:text="#{common.label.plaintext}">원문</label>
+        <textarea id="plainText" name="plainText" th:text="${plainText}" th:placeholder="#{base58.encode.placeholder}"></textarea>
+        <button type="submit" th:text="#{base64.button.encode}">인코딩</button>
       </form>
       <div class="result" th:if="${encoded}">
         <div class="result-label">Base58</div>
@@ -29,19 +31,20 @@
     </section>
 
     <section class="card">
-      <h2>디코딩 (Base58 → 텍스트)</h2>
+      <h2 th:text="#{base58.decode.heading}">디코딩</h2>
       <form th:action="@{/base58/decode}" method="post">
-        <label for="encodedText">Base58 문자열</label>
-        <textarea id="encodedText" name="encodedText" th:text="${encodedText}" placeholder="디코딩할 Base58"></textarea>
-        <button type="submit">디코딩</button>
+        <label for="encodedText" th:text="#{base58.label.text}">Base58 문자열</label>
+        <textarea id="encodedText" name="encodedText" th:text="${encodedText}" th:placeholder="#{base58.decode.placeholder}"></textarea>
+        <button type="submit" th:text="#{base64.button.decode}">디코딩</button>
       </form>
       <div class="result" th:if="${decoded}">
-        <div class="result-label">원문</div>
+        <div class="result-label" th:text="#{common.label.plaintext}">원문</div>
         <div class="result-value mono" th:text="${decoded}"></div>
       </div>
     </section>
   </div>
-</main>
-<footer class="app-footer">PKIXOps Crypto Sample — 학습·테스트용 샘플입니다.</footer>
+  </main>
+</div>
+<footer class="app-footer" th:text="#{common.footer}">footer</footer>
 </body>
 </html>

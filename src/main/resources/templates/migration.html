@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Java 8 → 21 Migration - PKIXOps Crypto Sample</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments/layout :: topbar}"></div>
+<div class="app-shell">
+  <div th:replace="~{fragments/layout :: sidebar('migration')}"></div>
+  <main class="container">
+    <h1>JDK Migration: Java 8 → 21</h1>
+    <p class="sub" th:utext="#{migration.intro}">설명</p>
+
+    <div class="banner ok">
+      <code>cd examples/java8-to-java21-migration</code><br>
+      <code>./mvnw test</code> <span th:text="#{migration.commands.test}">— 테스트</span><br>
+      <code>./mvnw compile exec:java -Dexec.mainClass=com.pkixops.migration.MigrationDemo</code> <span th:text="#{migration.commands.run}">— 비교</span>
+    </div>
+
+    <section class="card">
+      <h2 th:text="#{migration.table.heading}">주문 리포트 기능을 Java 8 스타일에서 Java 21 스타일로</h2>
+      <table style="width:100%; border-collapse:collapse; font-size:13px;">
+        <thead>
+          <tr style="text-align:left; border-bottom:1px solid var(--border);">
+            <th style="padding:8px 10px;" th:text="#{migration.table.col.topic}">주제</th>
+            <th style="padding:8px 10px;" th:text="#{migration.table.col.java8}">Java 8 (legacy)</th>
+            <th style="padding:8px 10px;" th:text="#{migration.table.col.java21}">Java 21 (modern)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="border-bottom:1px solid var(--border);">
+            <td style="padding:8px 10px; color:var(--muted);" th:text="#{migration.row.dataclass}">데이터 클래스</td>
+            <td style="padding:8px 10px;" class="mono" th:text="#{migration.row.dataclass.legacy}">legacy</td>
+            <td style="padding:8px 10px;" class="mono" th:text="#{migration.row.dataclass.modern}">modern</td>
+          </tr>
+          <tr style="border-bottom:1px solid var(--border);">
+            <td style="padding:8px 10px; color:var(--muted);" th:text="#{migration.row.date}">날짜</td>
+            <td style="padding:8px 10px;" class="mono">java.util.Date + SimpleDateFormat</td>
+            <td style="padding:8px 10px;" class="mono">java.time.LocalDate + DateTimeFormatter</td>
+          </tr>
+          <tr style="border-bottom:1px solid var(--border);">
+            <td style="padding:8px 10px; color:var(--muted);" th:text="#{migration.row.cases}">경우의 수 표현</td>
+            <td style="padding:8px 10px;" class="mono" th:text="#{migration.row.cases.legacy}">legacy</td>
+            <td style="padding:8px 10px;" class="mono" th:text="#{migration.row.cases.modern}">modern</td>
+          </tr>
+          <tr style="border-bottom:1px solid var(--border);">
+            <td style="padding:8px 10px; color:var(--muted);" th:text="#{migration.row.firstlast}">목록의 첫/끝</td>
+            <td style="padding:8px 10px;" class="mono">list.get(0), list.get(list.size()-1)</td>
+            <td style="padding:8px 10px;" class="mono">list.getFirst(), list.getLast()</td>
+          </tr>
+          <tr style="border-bottom:1px solid var(--border);">
+            <td style="padding:8px 10px; color:var(--muted);" th:text="#{migration.row.stringbuild}">문자열 조립</td>
+            <td style="padding:8px 10px;" class="mono" th:text="#{migration.row.stringbuild.legacy}">legacy</td>
+            <td style="padding:8px 10px;" class="mono" th:text="#{migration.row.stringbuild.modern}">modern</td>
+          </tr>
+          <tr>
+            <td style="padding:8px 10px; color:var(--muted);" th:text="#{migration.row.notify}">동시 알림 발송</td>
+            <td style="padding:8px 10px;" class="mono" th:text="#{migration.row.notify.legacy}">legacy</td>
+            <td style="padding:8px 10px;" class="mono" th:text="#{migration.row.notify.modern}">modern</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2 th:text="#{migration.why.heading}">왜 바꾸나</h2>
+      <ul style="margin:0; padding-left:20px; font-size:13px; line-height:1.8;">
+        <li th:utext="#{migration.why.boilerplate}">보일러플레이트</li>
+        <li th:utext="#{migration.why.bug}">버그 예방</li>
+        <li th:utext="#{migration.why.thread}">스레드 안전성</li>
+        <li th:utext="#{migration.why.concurrency}">동시성 비용</li>
+      </ul>
+    </section>
+  </main>
+</div>
+<footer class="app-footer" th:text="#{common.footer}">footer</footer>
+</body>
+</html>

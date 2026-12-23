@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ElGamal - PKIXOps Crypto Sample</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments/layout :: topbar}"></div>
+<div class="app-shell">
+  <div th:replace="~{fragments/layout :: sidebar('bc-elgamal')}"></div>
+  <main class="container">
+    <h1>ElGamal (BouncyCastle)</h1>
+    <p class="sub" th:text="#{elgamal.subtitle}">설명</p>
+
+    <div th:if="${error}" class="banner error" th:text="${error}"></div>
+
+    <section class="card">
+      <h2 th:text="#{common.step1_keygen}">1. 키 생성</h2>
+      <form th:action="@{/bc/elgamal/generate-key}" method="post">
+        <label for="keyBits" th:text="#{elgamal.keybits.label}">키 길이(bit, 데모용)</label>
+        <select id="keyBits" name="keyBits">
+          <option th:each="bits : ${keyBitsOptions}" th:value="${bits}" th:text="${bits}"
+                  th:selected="${bits == keyBits}"></option>
+        </select>
+        <button type="submit" th:text="#{elgamal.keygen.button}">ElGamal 키 쌍 생성</button>
+      </form>
+      <div th:if="${keyPair}">
+        <div class="result">
+          <div class="result-label" th:text="#{common.result.public_key}">공개키 (Base64, X.509)</div>
+          <div class="result-value mono" th:text="${keyPair.publicKeyBase64}"></div>
+        </div>
+        <div class="result">
+          <div class="result-label" th:text="#{common.result.private_key}">개인키 (Base64, PKCS#8)</div>
+          <div class="result-value mono" th:text="${keyPair.privateKeyBase64}"></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="grid">
+      <section class="card">
+        <h2 th:text="#{common.step2_encrypt}">2. 암호화</h2>
+        <form th:action="@{/bc/elgamal/encrypt}" method="post">
+          <label for="egPlainText" th:text="#{common.label.plaintext}">원문</label>
+          <textarea id="egPlainText" name="plainText" th:text="${plainText}" th:placeholder="#{rsa.encrypt.placeholder}"></textarea>
+          <label for="egPublicKey" th:text="#{common.label.public_key}">공개키 (Base64)</label>
+          <textarea id="egPublicKey" name="publicKeyBase64" th:text="${publicKeyBase64}" th:placeholder="#{common.placeholder.public_key}"></textarea>
+          <button type="submit" th:text="#{common.button.encrypt}">암호화</button>
+        </form>
+        <div class="result" th:if="${cipherTextBase64}">
+          <div class="result-label" th:text="#{common.label.ciphertext}">암호문 (Base64)</div>
+          <div class="result-value mono" th:text="${cipherTextBase64}"></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2 th:text="#{common.step3_decrypt}">3. 복호화</h2>
+        <form th:action="@{/bc/elgamal/decrypt}" method="post">
+          <label for="egCipherText" th:text="#{common.label.ciphertext}">암호문 (Base64)</label>
+          <textarea id="egCipherText" name="cipherTextBase64" th:text="${decryptCipherTextBase64}" th:placeholder="#{common.placeholder.ciphertext}"></textarea>
+          <label for="egPrivateKey" th:text="#{common.label.private_key}">개인키 (Base64)</label>
+          <textarea id="egPrivateKey" name="privateKeyBase64" th:text="${privateKeyBase64}" th:placeholder="#{common.placeholder.private_key}"></textarea>
+          <button type="submit" th:text="#{common.button.decrypt}">복호화</button>
+        </form>
+        <div class="result" th:if="${decrypted}">
+          <div class="result-label" th:text="#{common.label.plaintext}">원문</div>
+          <div class="result-value mono" th:text="${decrypted}"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+<footer class="app-footer" th:text="#{common.footer}">footer</footer>
+</body>
+</html>

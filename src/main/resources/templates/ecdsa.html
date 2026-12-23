@@ -7,29 +7,31 @@
   <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
-<div th:replace="~{fragments/layout :: nav}"></div>
-<main class="container">
+<div th:replace="~{fragments/layout :: topbar}"></div>
+<div class="app-shell">
+  <div th:replace="~{fragments/layout :: sidebar('ecdsa')}"></div>
+  <main class="container">
   <h1>ECDSA</h1>
-  <p class="sub">타원곡선 키로 전자서명을 만들고 검증합니다(암호화가 아니라 "누가·무엇에 서명했는지" 증명). 서명 알고리즘은 SHA256withECDSA 입니다.</p>
+  <p class="sub" th:text="#{ecdsa.subtitle}">설명</p>
 
   <div th:if="${error}" class="banner error" th:text="${error}"></div>
 
   <section class="card">
-    <h2>1. 키 생성</h2>
+    <h2 th:text="#{common.step1_keygen}">1. 키 생성</h2>
     <form th:action="@{/ecdsa/generate-key}" method="post">
-      <label for="curve">곡선</label>
+      <label for="curve" th:text="#{common.label.curve}">곡선</label>
       <select id="curve" name="curve">
         <option th:each="c : ${curves}" th:value="${c}" th:text="${c}" th:selected="${c == curve}"></option>
       </select>
-      <button type="submit">키 쌍 생성</button>
+      <button type="submit" th:text="#{common.keypair.button}">키 쌍 생성</button>
     </form>
     <div th:if="${keyPair}">
       <div class="result">
-        <div class="result-label">공개키 (Base64, X.509)</div>
+        <div class="result-label" th:text="#{common.result.public_key}">공개키 (Base64, X.509)</div>
         <div class="result-value mono" th:text="${keyPair.publicKeyBase64}"></div>
       </div>
       <div class="result">
-        <div class="result-label">개인키 (Base64, PKCS#8)</div>
+        <div class="result-label" th:text="#{common.result.private_key}">개인키 (Base64, PKCS#8)</div>
         <div class="result-value mono" th:text="${keyPair.privateKeyBase64}"></div>
       </div>
     </div>
@@ -37,38 +39,39 @@
 
   <div class="grid">
     <section class="card">
-      <h2>2. 서명</h2>
+      <h2 th:text="#{common.step2_sign}">2. 서명</h2>
       <form th:action="@{/ecdsa/sign}" method="post">
-        <label for="signMessage">원문</label>
-        <textarea id="signMessage" name="message" th:text="${message}" placeholder="서명할 메시지"></textarea>
-        <label for="signPrivateKey">개인키 (Base64)</label>
-        <textarea id="signPrivateKey" name="privateKeyBase64" th:text="${privateKeyBase64}" placeholder="Base64 개인키"></textarea>
-        <button type="submit">서명</button>
+        <label for="signMessage" th:text="#{common.label.plaintext}">원문</label>
+        <textarea id="signMessage" name="message" th:text="${message}" th:placeholder="#{ecdsa.sign.placeholder}"></textarea>
+        <label for="signPrivateKey" th:text="#{common.label.private_key}">개인키 (Base64)</label>
+        <textarea id="signPrivateKey" name="privateKeyBase64" th:text="${privateKeyBase64}" th:placeholder="#{common.placeholder.private_key}"></textarea>
+        <button type="submit" th:text="#{common.button.sign}">서명</button>
       </form>
       <div class="result" th:if="${signature}">
-        <div class="result-label">서명 (Base64)</div>
+        <div class="result-label" th:text="#{common.result.signature}">서명 (Base64)</div>
         <div class="result-value mono" th:text="${signature}"></div>
       </div>
     </section>
 
     <section class="card">
-      <h2>3. 검증</h2>
+      <h2 th:text="#{common.step3_verify}">3. 검증</h2>
       <form th:action="@{/ecdsa/verify}" method="post">
-        <label for="verifyMessage">원문</label>
-        <textarea id="verifyMessage" name="verifyMessage" th:text="${verifyMessage}" placeholder="서명 당시의 원문"></textarea>
-        <label for="verifySignature">서명 (Base64)</label>
-        <textarea id="verifySignature" name="signatureBase64" th:text="${signatureBase64}" placeholder="Base64 서명"></textarea>
-        <label for="verifyPublicKey">공개키 (Base64)</label>
-        <textarea id="verifyPublicKey" name="publicKeyBase64" th:text="${publicKeyBase64}" placeholder="Base64 공개키"></textarea>
-        <button type="submit">검증</button>
+        <label for="verifyMessage" th:text="#{common.label.plaintext}">원문</label>
+        <textarea id="verifyMessage" name="verifyMessage" th:text="${verifyMessage}" th:placeholder="#{ecdsa.verify.message.placeholder}"></textarea>
+        <label for="verifySignature" th:text="#{common.result.signature}">서명 (Base64)</label>
+        <textarea id="verifySignature" name="signatureBase64" th:text="${signatureBase64}" th:placeholder="#{common.placeholder.signature}"></textarea>
+        <label for="verifyPublicKey" th:text="#{common.label.public_key}">공개키 (Base64)</label>
+        <textarea id="verifyPublicKey" name="publicKeyBase64" th:text="${publicKeyBase64}" th:placeholder="#{common.placeholder.public_key}"></textarea>
+        <button type="submit" th:text="#{common.button.verify}">검증</button>
       </form>
       <div class="result" th:if="${verifyResult != null}">
-        <div class="result-label">검증 결과</div>
-        <div class="result-value" th:text="${verifyResult} ? '✅ 서명 일치' : '❌ 서명 불일치'"></div>
+        <div class="result-label" th:text="#{common.result.verify}">검증 결과</div>
+        <div class="result-value" th:text="${verifyResult} ? #{common.verify.match} : #{common.verify.mismatch}"></div>
       </div>
     </section>
   </div>
-</main>
-<footer class="app-footer">PKIXOps Crypto Sample — 학습·테스트용 샘플입니다.</footer>
+  </main>
+</div>
+<footer class="app-footer" th:text="#{common.footer}">footer</footer>
 </body>
 </html>

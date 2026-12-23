@@ -7,42 +7,75 @@
   <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
-<div th:replace="~{fragments/layout :: nav}"></div>
-<main class="container">
-  <h1>PKIXOps Crypto Sample</h1>
-  <p class="sub">Java(JDK 내장 JCA)로 구현한 암호 알고리즘을 브라우저에서 바로 돌려보는 테스트 벤치입니다.</p>
+<div th:replace="~{fragments/layout :: topbar}"></div>
+<div class="app-shell">
+  <div th:replace="~{fragments/layout :: sidebar('home')}"></div>
+  <main class="container">
+    <h1>PKIXOps Crypto Sample</h1>
+    <p class="sub" th:text="#{index.subtitle}">설명</p>
 
-  <div class="grid">
-    <a class="card card-link" th:href="@{/base64}">
-      <h3>Base64</h3>
-      <p>텍스트 ↔ Base64(표준/URL-Safe) 인코딩·디코딩.</p>
-    </a>
-    <a class="card card-link" th:href="@{/base58}">
-      <h3>Base58</h3>
-      <p>비트코인 스타일 Base58 인코딩·디코딩(0/O, I/l 제외).</p>
-    </a>
-    <a class="card card-link" th:href="@{/sha}">
-      <h3>SHA</h3>
-      <p>SHA-1·SHA-256·SHA-384·SHA-512 해시 다이제스트.</p>
-    </a>
-    <a class="card card-link" th:href="@{/aes}">
-      <h3>AES</h3>
-      <p>AES-GCM 대칭키 생성·암호화·복호화(인증 암호화).</p>
-    </a>
-    <a class="card card-link" th:href="@{/ecdsa}">
-      <h3>ECDSA</h3>
-      <p>타원곡선 키 생성, 전자서명·검증(SHA256withECDSA).</p>
-    </a>
-    <a class="card card-link" th:href="@{/rsa}">
-      <h3>RSA</h3>
-      <p>RSA 키 생성, RSA-OAEP 비대칭 암호화·복호화.</p>
-    </a>
-    <a class="card card-link" th:href="@{/hybrid}">
-      <h3>Hybrid(RSA + AES)</h3>
-      <p>데이터는 AES로, AES 키는 RSA로 — TLS와 같은 하이브리드 패턴.</p>
-    </a>
-  </div>
-</main>
-<footer class="app-footer">PKIXOps Crypto Sample — 학습·테스트용 샘플입니다. 운영 비밀키를 입력하지 마세요.</footer>
+    <h2 th:text="#{nav.group.jca}">JCA</h2>
+    <div class="grid">
+      <a class="card card-link" th:href="@{/base64}">
+        <h3 th:text="#{nav.base64}">Base64</h3>
+        <p th:text="#{index.base64.desc}">설명</p>
+      </a>
+      <a class="card card-link" th:href="@{/base58}">
+        <h3 th:text="#{nav.base58}">Base58</h3>
+        <p th:text="#{index.base58.desc}">설명</p>
+      </a>
+      <a class="card card-link" th:href="@{/sha}">
+        <h3 th:text="#{nav.sha}">SHA</h3>
+        <p th:text="#{index.sha.desc}">설명</p>
+      </a>
+      <a class="card card-link" th:href="@{/aes}">
+        <h3 th:text="#{nav.aes}">AES</h3>
+        <p th:text="#{index.aes.desc}">설명</p>
+      </a>
+      <a class="card card-link" th:href="@{/ecdsa}">
+        <h3 th:text="#{nav.ecdsa}">ECDSA</h3>
+        <p th:text="#{index.ecdsa.desc}">설명</p>
+      </a>
+      <a class="card card-link" th:href="@{/rsa}">
+        <h3 th:text="#{nav.rsa}">RSA</h3>
+        <p th:text="#{index.rsa.desc}">설명</p>
+      </a>
+      <a class="card card-link" th:href="@{/hybrid}">
+        <h3 th:text="#{index.hybrid.title}">Hybrid(RSA + AES)</h3>
+        <p th:text="#{index.hybrid.desc}">설명</p>
+      </a>
+    </div>
+
+    <h2 style="margin-top:28px" th:text="#{nav.group.bc}">Bouncy Castle</h2>
+    <p class="sub" th:text="#{index.bc.subtitle}">설명</p>
+    <div class="grid">
+      <a class="card card-link" th:href="@{/bc/seed}">
+        <h3 th:text="#{nav.bc.seed}">SEED</h3>
+        <p th:text="#{index.bc.seed.desc}">설명</p>
+      </a>
+      <a class="card card-link" th:href="@{/bc/hash}">
+        <h3 th:text="#{nav.bc.hash}">RIPEMD160 · Whirlpool</h3>
+        <p th:text="#{index.bc.hash.desc}">설명</p>
+      </a>
+      <a class="card card-link" th:href="@{/bc/elgamal}">
+        <h3 th:text="#{nav.bc.elgamal}">ElGamal</h3>
+        <p th:text="#{index.bc.elgamal.desc}">설명</p>
+      </a>
+      <a class="card card-link" th:href="@{/bc/ecdsa}">
+        <h3 th:text="#{nav.bc.ecdsa}">ECDSA(Brainpool)</h3>
+        <p th:text="#{index.bc.ecdsa.desc}">설명</p>
+      </a>
+    </div>
+
+    <h2 style="margin-top:28px" th:text="#{nav.group.migration}">JDK Migration</h2>
+    <div class="grid">
+      <a class="card card-link" th:href="@{/migration}">
+        <h3 th:text="#{nav.migration}">Java 8 → 21</h3>
+        <p th:text="#{index.migration.desc}">설명</p>
+      </a>
+    </div>
+  </main>
+</div>
+<footer class="app-footer" th:text="#{common.footer}">footer</footer>
 </body>
 </html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RIPEMD160 · Whirlpool - PKIXOps Crypto Sample</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments/layout :: topbar}"></div>
+<div class="app-shell">
+  <div th:replace="~{fragments/layout :: sidebar('bc-hash')}"></div>
+  <main class="container">
+    <h1>RIPEMD160 · Whirlpool (BouncyCastle)</h1>
+    <p class="sub" th:text="#{bchash.subtitle}">설명</p>
+
+    <div th:if="${error}" class="banner error" th:text="${error}"></div>
+
+    <section class="card">
+      <h2 th:text="#{sha.heading}">다이제스트 계산</h2>
+      <form th:action="@{/bc/hash/digest}" method="post">
+        <label for="algorithm" th:text="#{common.label.algorithm}">알고리즘</label>
+        <select id="algorithm" name="algorithm">
+          <option th:each="algo : ${algorithms}" th:value="${algo}" th:text="${algo}"
+                  th:selected="${algo == algorithm}"></option>
+        </select>
+        <label for="text" th:text="#{common.label.plaintext}">원문</label>
+        <textarea id="text" name="text" th:text="${text}" th:placeholder="#{sha.placeholder}"></textarea>
+        <button type="submit" th:text="#{sha.button}">다이제스트 계산</button>
+      </form>
+      <div th:if="${result}">
+        <div class="result">
+          <div class="result-label">Hex</div>
+          <div class="result-value mono" th:text="${result.hex}"></div>
+        </div>
+        <div class="result">
+          <div class="result-label">Base64</div>
+          <div class="result-value mono" th:text="${result.base64}"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+<footer class="app-footer" th:text="#{common.footer}">footer</footer>
+</body>
+</html>

@@ -7,69 +7,72 @@
   <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
-<div th:replace="~{fragments/layout :: nav}"></div>
-<main class="container">
+<div th:replace="~{fragments/layout :: topbar}"></div>
+<div class="app-shell">
+  <div th:replace="~{fragments/layout :: sidebar('aes')}"></div>
+  <main class="container">
   <h1>AES</h1>
-  <p class="sub">AES-GCM(인증 암호화)로 대칭키를 생성하고 암호화·복호화합니다. 암호화할 때마다 새 IV를 만듭니다.</p>
+  <p class="sub" th:text="#{aes.subtitle}">설명</p>
 
   <div th:if="${error}" class="banner error" th:text="${error}"></div>
 
   <section class="card">
-    <h2>1. 키 생성</h2>
+    <h2 th:text="#{common.step1_keygen}">1. 키 생성</h2>
     <form th:action="@{/aes/generate-key}" method="post">
-      <label for="keyBits">키 길이(bit)</label>
+      <label for="keyBits" th:text="#{common.label.keybits}">키 길이(bit)</label>
       <select id="keyBits" name="keyBits">
         <option th:each="bits : ${keyBitsOptions}" th:value="${bits}" th:text="${bits}"
                 th:selected="${bits == keyBits}"></option>
       </select>
-      <button type="submit">AES 키 생성</button>
+      <button type="submit" th:text="#{aes.keygen.button}">AES 키 생성</button>
     </form>
     <div class="result" th:if="${generatedKey}">
-      <div class="result-label">AES 키 (Base64)</div>
+      <div class="result-label" th:text="#{aes.key.label}">AES 키 (Base64)</div>
       <div class="result-value mono" th:text="${generatedKey}"></div>
     </div>
   </section>
 
   <div class="grid">
     <section class="card">
-      <h2>2. 암호화</h2>
+      <h2 th:text="#{common.step2_encrypt}">2. 암호화</h2>
       <form th:action="@{/aes/encrypt}" method="post">
-        <label for="encPlainText">원문</label>
-        <textarea id="encPlainText" name="plainText" th:text="${plainText}" placeholder="암호화할 텍스트"></textarea>
-        <label for="encKey">AES 키 (Base64)</label>
-        <input type="text" id="encKey" name="keyBase64" th:value="${keyBase64}" placeholder="Base64 AES 키">
-        <button type="submit">암호화</button>
+        <label for="encPlainText" th:text="#{common.label.plaintext}">원문</label>
+        <textarea id="encPlainText" name="plainText" th:text="${plainText}" th:placeholder="#{common.placeholder.plaintext}"></textarea>
+        <label for="encKey" th:text="#{aes.key.label}">AES 키 (Base64)</label>
+        <input type="text" id="encKey" name="keyBase64" th:value="${keyBase64}" th:placeholder="#{aes.key.placeholder}">
+        <button type="submit" th:text="#{common.button.encrypt}">암호화</button>
       </form>
       <div th:if="${encrypted}">
         <div class="result">
-          <div class="result-label">IV (Base64)</div>
+          <div class="result-label" th:text="#{common.label.iv}">IV (Base64)</div>
           <div class="result-value mono" th:text="${encrypted.ivBase64}"></div>
         </div>
         <div class="result">
-          <div class="result-label">암호문 (Base64)</div>
+          <div class="result-label" th:text="#{common.label.ciphertext}">암호문 (Base64)</div>
           <div class="result-value mono" th:text="${encrypted.cipherTextBase64}"></div>
         </div>
       </div>
     </section>
 
     <section class="card">
-      <h2>3. 복호화</h2>
+      <h2 th:text="#{common.step3_decrypt}">3. 복호화</h2>
       <form th:action="@{/aes/decrypt}" method="post">
-        <label for="decIv">IV (Base64)</label>
-        <input type="text" id="decIv" name="ivBase64" th:value="${ivBase64}" placeholder="Base64 IV">
-        <label for="decCipher">암호문 (Base64)</label>
-        <textarea id="decCipher" name="cipherTextBase64" th:text="${cipherTextBase64}" placeholder="Base64 암호문"></textarea>
-        <label for="decKey">AES 키 (Base64)</label>
-        <input type="text" id="decKey" name="keyBase64" th:value="${keyBase64}" placeholder="Base64 AES 키">
-        <button type="submit">복호화</button>
+        <label for="decIv" th:text="#{common.label.iv}">IV (Base64)</label>
+        <input type="text" id="decIv" name="ivBase64" th:value="${ivBase64}" th:placeholder="#{common.placeholder.iv}">
+        <label for="decCipher" th:text="#{common.label.ciphertext}">암호문 (Base64)</label>
+        <textarea id="decCipher" name="cipherTextBase64" th:text="${cipherTextBase64}" th:placeholder="#{common.placeholder.ciphertext}"></textarea>
+        <label for="decKey" th:text="#{aes.key.label}">AES 키 (Base64)</label>
+        <input type="text" id="decKey" name="keyBase64" th:value="${keyBase64}" th:placeholder="#{aes.key.placeholder}">
+        <button type="submit" th:text="#{common.button.decrypt}">복호화</button>
       </form>
       <div class="result" th:if="${decrypted}">
-        <div class="result-label">원문</div>
+        <div class="result-label" th:text="#{common.label.plaintext}">원문</div>
         <div class="result-value mono" th:text="${decrypted}"></div>
       </div>
     </section>
   </div>
-</main>
-<footer class="app-footer">PKIXOps Crypto Sample — 학습·테스트용 샘플입니다.</footer>
+  </main>
+</div>
+<footer class="app-footer" th:text="#{common.footer}">footer</footer>
 </body>
 </html>

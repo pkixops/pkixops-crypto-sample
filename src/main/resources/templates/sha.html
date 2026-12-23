@@ -7,24 +7,26 @@
   <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
-<div th:replace="~{fragments/layout :: nav}"></div>
-<main class="container">
+<div th:replace="~{fragments/layout :: topbar}"></div>
+<div class="app-shell">
+  <div th:replace="~{fragments/layout :: sidebar('sha')}"></div>
+  <main class="container">
   <h1>SHA</h1>
-  <p class="sub">SHA 계열 해시 다이제스트를 계산합니다. SHA-1은 충돌에 취약해 참고용으로만 두었습니다.</p>
+  <p class="sub" th:text="#{sha.subtitle}">설명</p>
 
   <div th:if="${error}" class="banner error" th:text="${error}"></div>
 
   <section class="card">
-    <h2>다이제스트 계산</h2>
+    <h2 th:text="#{sha.heading}">다이제스트 계산</h2>
     <form th:action="@{/sha/digest}" method="post">
-      <label for="algorithm">알고리즘</label>
+      <label for="algorithm" th:text="#{common.label.algorithm}">알고리즘</label>
       <select id="algorithm" name="algorithm">
         <option th:each="algo : ${algorithms}" th:value="${algo}" th:text="${algo}"
                 th:selected="${algo == algorithm}"></option>
       </select>
-      <label for="text">원문</label>
-      <textarea id="text" name="text" th:text="${text}" placeholder="해시를 계산할 텍스트"></textarea>
-      <button type="submit">다이제스트 계산</button>
+      <label for="text" th:text="#{common.label.plaintext}">원문</label>
+      <textarea id="text" name="text" th:text="${text}" th:placeholder="#{sha.placeholder}"></textarea>
+      <button type="submit" th:text="#{sha.button}">다이제스트 계산</button>
     </form>
     <div th:if="${result}">
       <div class="result">
@@ -37,7 +39,8 @@
       </div>
     </div>
   </section>
-</main>
-<footer class="app-footer">PKIXOps Crypto Sample — 학습·테스트용 샘플입니다.</footer>
+  </main>
+</div>
+<footer class="app-footer" th:text="#{common.footer}">footer</footer>
 </body>
 </html>

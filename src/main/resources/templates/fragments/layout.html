@@ -1,20 +1,37 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 <body>
-<nav th:fragment="nav" class="nav">
-  <div class="nav-inner">
-    <a class="brand" th:href="@{/}">🔐 PKIXOps Crypto Sample</a>
-    <div class="links">
-      <a th:href="@{/}">홈</a>
-      <a th:href="@{/base64}">Base64</a>
-      <a th:href="@{/base58}">Base58</a>
-      <a th:href="@{/sha}">SHA</a>
-      <a th:href="@{/aes}">AES</a>
-      <a th:href="@{/ecdsa}">ECDSA</a>
-      <a th:href="@{/rsa}">RSA</a>
-      <a th:href="@{/hybrid}">Hybrid(RSA+AES)</a>
-    </div>
+<header th:fragment="topbar" class="topbar">
+  <a class="brand" th:href="@{/}">🔐 PKIXOps Crypto Sample</a>
+  <div class="lang-switch">
+    <a href="?lang=ko" th:classappend="${#locale.language == 'ko'} ? 'active'">한국어</a>
+    <a href="?lang=en" th:classappend="${#locale.language == 'en'} ? 'active'">English</a>
   </div>
-</nav>
+</header>
+
+<aside th:fragment="sidebar(active)" class="sidebar">
+  <div class="sidebar-group">
+    <div class="sidebar-group-title" th:text="#{nav.group.jca}">JCA</div>
+    <a th:href="@{/}" th:classappend="${active == 'home'} ? 'active'" th:text="#{nav.home}">홈</a>
+    <a th:href="@{/base64}" th:classappend="${active == 'base64'} ? 'active'" th:text="#{nav.base64}">Base64</a>
+    <a th:href="@{/base58}" th:classappend="${active == 'base58'} ? 'active'" th:text="#{nav.base58}">Base58</a>
+    <a th:href="@{/sha}" th:classappend="${active == 'sha'} ? 'active'" th:text="#{nav.sha}">SHA</a>
+    <a th:href="@{/aes}" th:classappend="${active == 'aes'} ? 'active'" th:text="#{nav.aes}">AES</a>
+    <a th:href="@{/ecdsa}" th:classappend="${active == 'ecdsa'} ? 'active'" th:text="#{nav.ecdsa}">ECDSA</a>
+    <a th:href="@{/rsa}" th:classappend="${active == 'rsa'} ? 'active'" th:text="#{nav.rsa}">RSA</a>
+    <a th:href="@{/hybrid}" th:classappend="${active == 'hybrid'} ? 'active'" th:text="#{nav.hybrid}">Hybrid</a>
+  </div>
+  <div class="sidebar-group">
+    <div class="sidebar-group-title" th:text="#{nav.group.bc}">Bouncy Castle</div>
+    <a th:href="@{/bc/seed}" th:classappend="${active == 'bc-seed'} ? 'active'" th:text="#{nav.bc.seed}">SEED</a>
+    <a th:href="@{/bc/hash}" th:classappend="${active == 'bc-hash'} ? 'active'" th:text="#{nav.bc.hash}">RIPEMD160</a>
+    <a th:href="@{/bc/elgamal}" th:classappend="${active == 'bc-elgamal'} ? 'active'" th:text="#{nav.bc.elgamal}">ElGamal</a>
+    <a th:href="@{/bc/ecdsa}" th:classappend="${active == 'bc-ecdsa'} ? 'active'" th:text="#{nav.bc.ecdsa}">ECDSA</a>
+  </div>
+  <div class="sidebar-group">
+    <div class="sidebar-group-title" th:text="#{nav.group.migration}">JDK Migration</div>
+    <a th:href="@{/migration}" th:classappend="${active == 'migration'} ? 'active'" th:text="#{nav.migration}">Java 8 → 21</a>
+  </div>
+</aside>
 </body>
 </html>

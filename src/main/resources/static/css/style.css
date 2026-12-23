@@ -29,16 +29,33 @@ a:hover { text-decoration: underline; }
 code, .mono { font-family: var(--mono); font-size: 12.5px; word-break: break-all; }
 
 /* 상단바는 테마와 무관하게 항상 짙은 남색 고정 */
-.nav { background: #121a26; border-bottom: 1px solid #121a26; padding: 0 24px; }
-.nav-inner { max-width: 1100px; margin: 0 auto; display: flex; align-items: center; gap: 18px; height: 56px; flex-wrap: wrap; }
+.topbar { background: #121a26; padding: 0 24px; height: 52px; display: flex; align-items: center; justify-content: space-between; }
 .brand { color: #fff; font-weight: 700; font-size: 15px; }
 .brand:hover { text-decoration: none; }
-.links { display: flex; gap: 4px; flex-wrap: wrap; }
-.links a { padding: 7px 10px; border-radius: 7px; color: #9aa6b8; font-weight: 600; font-size: 13px; }
-.links a:hover { background: rgba(255,255,255,0.08); color: #fff; text-decoration: none; }
-.links a.active { background: rgba(255,255,255,0.12); color: #fff; }
+.lang-switch { display: flex; gap: 2px; }
+.lang-switch a { padding: 6px 10px; border-radius: 6px; color: #9aa6b8; font-weight: 600; font-size: 12.5px; }
+.lang-switch a:hover { background: rgba(255,255,255,0.08); color: #fff; text-decoration: none; }
+.lang-switch a.active { background: rgba(255,255,255,0.14); color: #fff; }
 
-.container { max-width: 1100px; margin: 0 auto; padding: 28px 24px 70px; }
+.app-shell { display: flex; align-items: flex-start; }
+
+.sidebar {
+  flex: 0 0 220px; width: 220px; min-height: calc(100vh - 52px); position: sticky; top: 52px;
+  background: var(--surface); border-right: 1px solid var(--border); padding: 18px 12px;
+}
+.sidebar-group { margin-bottom: 20px; }
+.sidebar-group-title {
+  font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;
+  color: var(--muted); padding: 0 10px 6px;
+}
+.sidebar a {
+  display: block; padding: 8px 10px; border-radius: 7px; color: var(--text);
+  font-weight: 600; font-size: 13px; margin: 1px 0;
+}
+.sidebar a:hover { background: var(--bg); text-decoration: none; }
+.sidebar a.active { background: var(--accent); color: #fff; }
+
+.container { flex: 1 1 auto; min-width: 0; padding: 28px 24px 70px; }
 h1 { font-size: 22px; margin: 0 0 6px; }
 h2 { font-size: 15px; margin: 0 0 12px; color: var(--text); }
 .sub { color: var(--muted); margin: 0 0 24px; font-size: 13px; }

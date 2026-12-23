@@ -7,24 +7,26 @@
   <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
-<div th:replace="~{fragments/layout :: nav}"></div>
-<main class="container">
+<div th:replace="~{fragments/layout :: topbar}"></div>
+<div class="app-shell">
+  <div th:replace="~{fragments/layout :: sidebar('base64')}"></div>
+  <main class="container">
   <h1>Base64</h1>
-  <p class="sub">표준 Base64 또는 URL-Safe Base64로 텍스트를 인코딩·디코딩합니다.</p>
+  <p class="sub" th:text="#{base64.subtitle}">설명</p>
 
   <div th:if="${error}" class="banner error" th:text="${error}"></div>
 
   <div class="grid">
     <section class="card">
-      <h2>인코딩 (텍스트 → Base64)</h2>
+      <h2 th:text="#{base64.encode.heading}">인코딩</h2>
       <form th:action="@{/base64/encode}" method="post">
-        <label for="plainText">원문</label>
-        <textarea id="plainText" name="plainText" th:text="${plainText}" placeholder="인코딩할 텍스트"></textarea>
+        <label for="plainText" th:text="#{common.label.plaintext}">원문</label>
+        <textarea id="plainText" name="plainText" th:text="${plainText}" th:placeholder="#{base64.encode.placeholder}"></textarea>
         <div class="checkbox-row">
           <input type="checkbox" id="urlSafeEnc" name="urlSafe" value="true" th:checked="${urlSafe}">
-          <label for="urlSafeEnc">URL-Safe 알파벳 사용</label>
+          <label for="urlSafeEnc" th:text="#{base64.urlsafe.encode}">URL-Safe 알파벳 사용</label>
         </div>
-        <button type="submit">인코딩</button>
+        <button type="submit" th:text="#{base64.button.encode}">인코딩</button>
       </form>
       <div class="result" th:if="${encoded}">
         <div class="result-label">Base64</div>
@@ -33,23 +35,24 @@
     </section>
 
     <section class="card">
-      <h2>디코딩 (Base64 → 텍스트)</h2>
+      <h2 th:text="#{base64.decode.heading}">디코딩</h2>
       <form th:action="@{/base64/decode}" method="post">
-        <label for="encodedText">Base64 문자열</label>
-        <textarea id="encodedText" name="encodedText" th:text="${encodedText}" placeholder="디코딩할 Base64"></textarea>
+        <label for="encodedText" th:text="#{base64.label.text}">Base64 문자열</label>
+        <textarea id="encodedText" name="encodedText" th:text="${encodedText}" th:placeholder="#{base64.decode.placeholder}"></textarea>
         <div class="checkbox-row">
           <input type="checkbox" id="urlSafeDec" name="urlSafe" value="true" th:checked="${urlSafe}">
-          <label for="urlSafeDec">URL-Safe 알파벳으로 해석</label>
+          <label for="urlSafeDec" th:text="#{base64.urlsafe.decode}">URL-Safe 알파벳으로 해석</label>
         </div>
-        <button type="submit">디코딩</button>
+        <button type="submit" th:text="#{base64.button.decode}">디코딩</button>
       </form>
       <div class="result" th:if="${decoded}">
-        <div class="result-label">원문</div>
+        <div class="result-label" th:text="#{common.label.plaintext}">원문</div>
         <div class="result-value mono" th:text="${decoded}"></div>
       </div>
     </section>
   </div>
-</main>
-<footer class="app-footer">PKIXOps Crypto Sample — 학습·테스트용 샘플입니다.</footer>
+  </main>
+</div>
+<footer class="app-footer" th:text="#{common.footer}">footer</footer>
 </body>
 </html>
