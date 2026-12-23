@@ -19,66 +19,81 @@
       <table style="width:100%; border-collapse:collapse; font-size:13px;">
         <thead>
           <tr style="text-align:left; border-bottom:1px solid var(--border);">
-            <th style="padding:8px 10px; width:220px;" th:text="#{u2l.table.col.item}">항목</th>
+            <th style="padding:8px 10px; width:210px;" th:text="#{u2l.table.col.item}">항목</th>
             <th style="padding:8px 10px;" th:text="#{u2l.table.col.detail}">필수 구현 내용</th>
+            <th style="padding:8px 10px; width:70px;" th:text="#{u2l.table.col.difficulty}">난이도</th>
           </tr>
         </thead>
         <tbody>
           <tr style="border-bottom:1px solid var(--border);">
             <td style="padding:8px 10px; font-weight:700;" th:text="#{u2l.row.kernel}">커널/시스템 콜 호환성</td>
             <td style="padding:8px 10px;" th:text="#{u2l.row.kernel.detail}">설명</td>
+            <td style="padding:8px 10px;"><span class="badge badge-high" th:text="#{u2l.level.high}">상</span></td>
           </tr>
           <tr style="border-bottom:1px solid var(--border);">
             <td style="padding:8px 10px; font-weight:700;" th:text="#{u2l.row.shell}">쉘 스크립트 포팅</td>
             <td style="padding:8px 10px;" th:text="#{u2l.row.shell.detail}">설명</td>
+            <td style="padding:8px 10px;"><span class="badge badge-mid" th:text="#{u2l.level.mid}">중</span></td>
           </tr>
           <tr style="border-bottom:1px solid var(--border);">
             <td style="padding:8px 10px; font-weight:700;" th:text="#{u2l.row.package}">패키지 관리 전환</td>
             <td style="padding:8px 10px;" th:text="#{u2l.row.package.detail}">설명</td>
+            <td style="padding:8px 10px;"><span class="badge badge-low" th:text="#{u2l.level.low}">하</span></td>
           </tr>
           <tr style="border-bottom:1px solid var(--border);">
             <td style="padding:8px 10px; font-weight:700;" th:text="#{u2l.row.fs}">파일시스템 마이그레이션</td>
             <td style="padding:8px 10px;" th:text="#{u2l.row.fs.detail}">설명</td>
+            <td style="padding:8px 10px;"><span class="badge badge-mid" th:text="#{u2l.level.mid}">중</span></td>
           </tr>
           <tr style="border-bottom:1px solid var(--border);">
             <td style="padding:8px 10px; font-weight:700;" th:text="#{u2l.row.volume}">볼륨/디스크 관리 전환</td>
             <td style="padding:8px 10px;" th:text="#{u2l.row.volume.detail}">설명</td>
+            <td style="padding:8px 10px;"><span class="badge badge-mid" th:text="#{u2l.level.mid}">중</span></td>
           </tr>
           <tr style="border-bottom:1px solid var(--border);">
             <td style="padding:8px 10px; font-weight:700;" th:text="#{u2l.row.network}">네트워크 설정 전환</td>
             <td style="padding:8px 10px;" th:text="#{u2l.row.network.detail}">설명</td>
+            <td style="padding:8px 10px;"><span class="badge badge-low" th:text="#{u2l.level.low}">하</span></td>
           </tr>
           <tr style="border-bottom:1px solid var(--border);">
             <td style="padding:8px 10px; font-weight:700;" th:text="#{u2l.row.service}">서비스 관리 체계 전환</td>
             <td style="padding:8px 10px;" th:text="#{u2l.row.service.detail}">설명</td>
+            <td style="padding:8px 10px;"><span class="badge badge-mid" th:text="#{u2l.level.mid}">중</span></td>
           </tr>
           <tr style="border-bottom:1px solid var(--border);">
             <td style="padding:8px 10px; font-weight:700;" th:text="#{u2l.row.identity}">사용자·권한 이관</td>
             <td style="padding:8px 10px;" th:text="#{u2l.row.identity.detail}">설명</td>
+            <td style="padding:8px 10px;"><span class="badge badge-low" th:text="#{u2l.level.low}">하</span></td>
           </tr>
           <tr style="border-bottom:1px solid var(--border);">
             <td style="padding:8px 10px; font-weight:700;" th:text="#{u2l.row.security}">보안 정책(MAC) 수립</td>
             <td style="padding:8px 10px;" th:text="#{u2l.row.security.detail}">설명</td>
+            <td style="padding:8px 10px;"><span class="badge badge-high" th:text="#{u2l.level.high}">상</span></td>
           </tr>
           <tr style="border-bottom:1px solid var(--border);">
             <td style="padding:8px 10px; font-weight:700;" th:text="#{u2l.row.rebuild}">애플리케이션 재빌드</td>
             <td style="padding:8px 10px;" th:text="#{u2l.row.rebuild.detail}">설명</td>
+            <td style="padding:8px 10px;"><span class="badge badge-high" th:text="#{u2l.level.high}">상</span></td>
           </tr>
           <tr style="border-bottom:1px solid var(--border);">
             <td style="padding:8px 10px; font-weight:700;" th:text="#{u2l.row.db}">DB·미들웨어 재튜닝</td>
             <td style="padding:8px 10px;" th:text="#{u2l.row.db.detail}">설명</td>
+            <td style="padding:8px 10px;"><span class="badge badge-high" th:text="#{u2l.level.high}">상</span></td>
           </tr>
           <tr style="border-bottom:1px solid var(--border);">
             <td style="padding:8px 10px; font-weight:700;" th:text="#{u2l.row.monitoring}">모니터링·로깅 전환</td>
             <td style="padding:8px 10px;" th:text="#{u2l.row.monitoring.detail}">설명</td>
+            <td style="padding:8px 10px;"><span class="badge badge-low" th:text="#{u2l.level.low}">하</span></td>
           </tr>
           <tr style="border-bottom:1px solid var(--border);">
             <td style="padding:8px 10px; font-weight:700;" th:text="#{u2l.row.ha}">고가용성 클러스터 재구성</td>
             <td style="padding:8px 10px;" th:text="#{u2l.row.ha.detail}">설명</td>
+            <td style="padding:8px 10px;"><span class="badge badge-high" th:text="#{u2l.level.high}">상</span></td>
           </tr>
           <tr>
             <td style="padding:8px 10px; font-weight:700;" th:text="#{u2l.row.backup}">백업·롤백 절차 수립</td>
             <td style="padding:8px 10px;" th:text="#{u2l.row.backup.detail}">설명</td>
+            <td style="padding:8px 10px;"><span class="badge badge-mid" th:text="#{u2l.level.mid}">중</span></td>
           </tr>
         </tbody>
       </table>

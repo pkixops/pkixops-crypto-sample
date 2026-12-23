@@ -12,6 +12,9 @@
   --ok: #1a7f52;
   --ok-bg: #e8f7ef;
   --ok-border: #b9e6cd;
+  --warn: #b7791f;
+  --warn-bg: #fdf3dc;
+  --warn-border: #f1dba6;
   --input-bg: #fbfcfe;
   --result-bg: #f8f9fc;
   --mono: ui-monospace, 'Cascadia Code', Consolas, monospace;
@@ -108,3 +111,8 @@ button.secondary { background: #eef1f6; color: var(--text); border: 1px solid va
 
 .hint { color: var(--muted); font-size: 12px; margin: 6px 0 0; }
 .app-footer { text-align: center; color: var(--muted); font-size: 12px; padding: 30px 0; border-top: 1px solid var(--border); }
+
+.badge { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; white-space: nowrap; }
+.badge-high { background: var(--danger-bg); border: 1px solid var(--danger-border); color: var(--danger); }
+.badge-mid { background: var(--warn-bg); border: 1px solid var(--warn-border); color: var(--warn); }
+.badge-low { background: var(--ok-bg); border: 1px solid var(--ok-border); color: var(--ok); }
