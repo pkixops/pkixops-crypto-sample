@@ -67,11 +67,32 @@
       </a>
     </div>
 
+    <h2 style="margin-top:28px" th:text="#{nav.group.pqc}">PQC</h2>
+    <p class="sub" th:text="#{index.pqc.subtitle}">설명</p>
+    <div class="grid">
+      <a class="card card-link" th:href="@{/pqc/mlkem}">
+        <h3 th:text="#{nav.pqc.mlkem}">ML-KEM</h3>
+        <p th:text="#{index.pqc.mlkem.desc}">설명</p>
+      </a>
+      <a class="card card-link" th:href="@{/pqc/mldsa}">
+        <h3 th:text="#{nav.pqc.mldsa}">ML-DSA</h3>
+        <p th:text="#{index.pqc.mldsa.desc}">설명</p>
+      </a>
+    </div>
+
     <h2 style="margin-top:28px" th:text="#{nav.group.migration}">JDK Migration</h2>
     <div class="grid">
       <a class="card card-link" th:href="@{/migration}">
         <h3 th:text="#{nav.migration}">Java 8 → 21</h3>
         <p th:text="#{index.migration.desc}">설명</p>
+      </a>
+    </div>
+
+    <h2 style="margin-top:28px" th:text="#{nav.group.u2l}">U2L</h2>
+    <div class="grid">
+      <a class="card card-link" th:href="@{/u2l}">
+        <h3 th:text="#{nav.u2l}">Unix → Linux</h3>
+        <p th:text="#{index.u2l.desc}">설명</p>
       </a>
     </div>
   </main>

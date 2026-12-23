@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ML-DSA - PKIXOps Crypto Sample</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments/layout :: topbar}"></div>
+<div class="app-shell">
+  <div th:replace="~{fragments/layout :: sidebar('pqc-mldsa')}"></div>
+  <main class="container">
+    <h1>ML-DSA (FIPS 204, BouncyCastle)</h1>
+    <p class="sub" th:text="#{mldsa.subtitle}">설명</p>
+
+    <div th:if="${error}" class="banner error" th:text="${error}"></div>
+
+    <section class="card">
+      <h2 th:text="#{common.step1_keygen}">1. 키 생성</h2>
+      <form th:action="@{/pqc/mldsa/generate-key}" method="post">
+        <label for="parameterSet" th:text="#{common.label.paramset}">파라미터셋</label>
+        <select id="parameterSet" name="parameterSet">
+          <option th:each="p : ${parameterSets}" th:value="${p}" th:text="${p}" th:selected="${p == parameterSet}"></option>
+        </select>
+        <button type="submit" th:text="#{common.keypair.button}">키 쌍 생성</button>
+      </form>
+      <div th:if="${keyPair}">
+        <div class="result">
+          <div class="result-label" th:text="#{common.result.public_key}">공개키 (Base64, X.509)</div>
+          <div class="result-value mono" th:text="${keyPair.publicKeyBase64}"></div>
+        </div>
+        <div class="result">
+          <div class="result-label" th:text="#{common.result.private_key}">개인키 (Base64, PKCS#8)</div>
+          <div class="result-value mono" th:text="${keyPair.privateKeyBase64}"></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="grid">
+      <section class="card">
+        <h2 th:text="#{common.step2_sign}">2. 서명</h2>
+        <form th:action="@{/pqc/mldsa/sign}" method="post">
+          <label for="signMessage" th:text="#{common.label.plaintext}">원문</label>
+          <textarea id="signMessage" name="message" th:text="${message}" th:placeholder="#{ecdsa.sign.placeholder}"></textarea>
+          <label for="signPrivateKey" th:text="#{common.label.private_key}">개인키 (Base64)</label>
+          <textarea id="signPrivateKey" name="privateKeyBase64" th:text="${privateKeyBase64}" th:placeholder="#{common.placeholder.private_key}"></textarea>
+          <button type="submit" th:text="#{common.button.sign}">서명</button>
+        </form>
+        <div class="result" th:if="${signature}">
+          <div class="result-label" th:text="#{common.result.signature}">서명 (Base64)</div>
+          <div class="result-value mono" th:text="${signature}"></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2 th:text="#{common.step3_verify}">3. 검증</h2>
+        <form th:action="@{/pqc/mldsa/verify}" method="post">
+          <label for="verifyMessage" th:text="#{common.label.plaintext}">원문</label>
+          <textarea id="verifyMessage" name="verifyMessage" th:text="${verifyMessage}" th:placeholder="#{ecdsa.verify.message.placeholder}"></textarea>
+          <label for="verifySignature" th:text="#{common.result.signature}">서명 (Base64)</label>
+          <textarea id="verifySignature" name="signatureBase64" th:text="${signatureBase64}" th:placeholder="#{common.placeholder.signature}"></textarea>
+          <label for="verifyPublicKey" th:text="#{common.label.public_key}">공개키 (Base64)</label>
+          <textarea id="verifyPublicKey" name="publicKeyBase64" th:text="${publicKeyBase64}" th:placeholder="#{common.placeholder.public_key}"></textarea>
+          <button type="submit" th:text="#{common.button.verify}">검증</button>
+        </form>
+        <div class="result" th:if="${verifyResult != null}">
+          <div class="result-label" th:text="#{common.result.verify}">검증 결과</div>
+          <div class="result-value" th:text="${verifyResult} ? #{common.verify.match} : #{common.verify.mismatch}"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+<footer class="app-footer" th:text="#{common.footer}">footer</footer>
+</body>
+</html>

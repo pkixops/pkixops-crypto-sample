@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ML-KEM - PKIXOps Crypto Sample</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments/layout :: topbar}"></div>
+<div class="app-shell">
+  <div th:replace="~{fragments/layout :: sidebar('pqc-mlkem')}"></div>
+  <main class="container">
+    <h1>ML-KEM (FIPS 203, BouncyCastle)</h1>
+    <p class="sub" th:text="#{mlkem.subtitle}">설명</p>
+
+    <div th:if="${error}" class="banner error" th:text="${error}"></div>
+
+    <section class="card">
+      <h2 th:text="#{common.step1_keygen}">1. 키 생성</h2>
+      <form th:action="@{/pqc/mlkem/generate-key}" method="post">
+        <label for="parameterSet" th:text="#{common.label.paramset}">파라미터셋</label>
+        <select id="parameterSet" name="parameterSet">
+          <option th:each="p : ${parameterSets}" th:value="${p}" th:text="${p}" th:selected="${p == parameterSet}"></option>
+        </select>
+        <button type="submit" th:text="#{common.keypair.button}">키 쌍 생성</button>
+      </form>
+      <div th:if="${keyPair}">
+        <div class="result">
+          <div class="result-label" th:text="#{common.result.public_key}">공개키 (Base64, X.509)</div>
+          <div class="result-value mono" th:text="${keyPair.publicKeyBase64}"></div>
+        </div>
+        <div class="result">
+          <div class="result-label" th:text="#{common.result.private_key}">개인키 (Base64, PKCS#8)</div>
+          <div class="result-value mono" th:text="${keyPair.privateKeyBase64}"></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="grid">
+      <section class="card">
+        <h2 th:text="#{mlkem.encapsulate.heading}">2. 캡슐화 (송신자)</h2>
+        <form th:action="@{/pqc/mlkem/encapsulate}" method="post">
+          <label for="kemPublicKey" th:text="#{common.label.public_key}">공개키 (Base64)</label>
+          <textarea id="kemPublicKey" name="publicKeyBase64" th:text="${publicKeyBase64}" th:placeholder="#{common.placeholder.public_key}"></textarea>
+          <button type="submit" th:text="#{mlkem.encapsulate.button}">캡슐화</button>
+        </form>
+        <div th:if="${encapsulated}">
+          <div class="result">
+            <div class="result-label" th:text="#{mlkem.result.encapsulation}">캡슐 (Encapsulation, Base64)</div>
+            <div class="result-value mono" th:text="${encapsulated.encapsulationBase64}"></div>
+          </div>
+          <div class="result">
+            <div class="result-label" th:text="#{mlkem.result.shared_secret}">공유 비밀 (Base64)</div>
+            <div class="result-value mono" th:text="${encapsulated.sharedSecretBase64}"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2 th:text="#{mlkem.decapsulate.heading}">3. 역캡슐화 (수신자)</h2>
+        <form th:action="@{/pqc/mlkem/decapsulate}" method="post">
+          <label for="kemEncapsulation" th:text="#{mlkem.result.encapsulation}">캡슐 (Encapsulation, Base64)</label>
+          <textarea id="kemEncapsulation" name="encapsulationBase64" th:text="${decapEncapsulationBase64}" th:placeholder="#{common.placeholder.ciphertext}"></textarea>
+          <label for="kemPrivateKey" th:text="#{common.label.private_key}">개인키 (Base64)</label>
+          <textarea id="kemPrivateKey" name="privateKeyBase64" th:text="${privateKeyBase64}" th:placeholder="#{common.placeholder.private_key}"></textarea>
+          <button type="submit" th:text="#{mlkem.decapsulate.button}">역캡슐화</button>
+        </form>
+        <div class="result" th:if="${decapsulatedSecretBase64}">
+          <div class="result-label" th:text="#{mlkem.result.shared_secret}">공유 비밀 (Base64)</div>
+          <div class="result-value mono" th:text="${decapsulatedSecretBase64}"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+<footer class="app-footer" th:text="#{common.footer}">footer</footer>
+</body>
+</html>

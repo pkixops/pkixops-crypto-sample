@@ -29,6 +29,11 @@
     <a th:href="@{/bc/ecdsa}" th:classappend="${active == 'bc-ecdsa'} ? 'active'" th:text="#{nav.bc.ecdsa}">ECDSA</a>
   </div>
   <div class="sidebar-group">
+    <div class="sidebar-group-title" th:text="#{nav.group.pqc}">PQC</div>
+    <a th:href="@{/pqc/mlkem}" th:classappend="${active == 'pqc-mlkem'} ? 'active'" th:text="#{nav.pqc.mlkem}">ML-KEM</a>
+    <a th:href="@{/pqc/mldsa}" th:classappend="${active == 'pqc-mldsa'} ? 'active'" th:text="#{nav.pqc.mldsa}">ML-DSA</a>
+  </div>
+  <div class="sidebar-group">
     <div class="sidebar-group-title" th:text="#{nav.group.migration}">JDK Migration</div>
     <a th:href="@{/migration}" th:classappend="${active == 'migration'} ? 'active'" th:text="#{nav.migration}">Java 8 → 21</a>
   </div>
