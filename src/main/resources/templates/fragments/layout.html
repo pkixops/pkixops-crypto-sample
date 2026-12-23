@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<nav th:fragment="nav" class="nav">
+  <div class="nav-inner">
+    <a class="brand" th:href="@{/}">🔐 PKIXOps Crypto Sample</a>
+    <div class="links">
+      <a th:href="@{/}">홈</a>
+      <a th:href="@{/base64}">Base64</a>
+      <a th:href="@{/base58}">Base58</a>
+      <a th:href="@{/sha}">SHA</a>
+      <a th:href="@{/aes}">AES</a>
+      <a th:href="@{/ecdsa}">ECDSA</a>
+      <a th:href="@{/rsa}">RSA</a>
+      <a th:href="@{/hybrid}">Hybrid(RSA+AES)</a>
+    </div>
+  </div>
+</nav>
+</body>
+</html>

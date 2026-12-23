@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hybrid(RSA+AES) - PKIXOps Crypto Sample</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments/layout :: nav}"></div>
+<main class="container">
+  <h1>Hybrid Encryption (RSA + AES)</h1>
+  <p class="sub">
+    RSA는 느리고 평문 길이 제한이 크기 때문에, 실제 데이터는 매번 새로 만든 AES-256 키로 암호화(AES-GCM)하고
+    그 AES 키만 수신자의 RSA 공개키(OAEP)로 감쌉니다. TLS가 쓰는 것과 같은 패턴입니다.
+  </p>
+
+  <div th:if="${error}" class="banner error" th:text="${error}"></div>
+
+  <section class="card">
+    <h2>1. 수신자 RSA 키 생성</h2>
+    <form th:action="@{/hybrid/generate-key}" method="post">
+      <label for="keyBits">키 길이(bit)</label>
+      <select id="keyBits" name="keyBits">
+        <option th:each="bits : ${keyBitsOptions}" th:value="${bits}" th:text="${bits}"
+                th:selected="${bits == keyBits}"></option>
+      </select>
+      <button type="submit">RSA 키 쌍 생성</button>
+    </form>
+    <div th:if="${keyPair}">
+      <div class="result">
+        <div class="result-label">공개키 (Base64, X.509) — 보내는 쪽에 전달</div>
+        <div class="result-value mono" th:text="${keyPair.publicKeyBase64}"></div>
+      </div>
+      <div class="result">
+        <div class="result-label">개인키 (Base64, PKCS#8) — 받는 쪽만 보관</div>
+        <div class="result-value mono" th:text="${keyPair.privateKeyBase64}"></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="grid">
+    <section class="card">
+      <h2>2. 암호화 (보내는 쪽)</h2>
+      <form th:action="@{/hybrid/encrypt}" method="post">
+        <label for="hybridPlainText">원문</label>
+        <textarea id="hybridPlainText" name="plainText" th:text="${plainText}" placeholder="암호화할 텍스트(길어도 됨)"></textarea>
+        <label for="hybridPublicKey">수신자 공개키 (Base64)</label>
+        <textarea id="hybridPublicKey" name="publicKeyBase64" th:text="${publicKeyBase64}" placeholder="Base64 공개키"></textarea>
+        <button type="submit">암호화</button>
+      </form>
+      <div th:if="${encrypted}">
+        <div class="result">
+          <div class="result-label">암호화된 AES 키 (Base64, RSA-OAEP)</div>
+          <div class="result-value mono" th:text="${encrypted.encryptedKeyBase64}"></div>
+        </div>
+        <div class="result">
+          <div class="result-label">IV (Base64)</div>
+          <div class="result-value mono" th:text="${encrypted.ivBase64}"></div>
+        </div>
+        <div class="result">
+          <div class="result-label">암호문 (Base64, AES-GCM)</div>
+          <div class="result-value mono" th:text="${encrypted.cipherTextBase64}"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>3. 복호화 (받는 쪽)</h2>
+      <form th:action="@{/hybrid/decrypt}" method="post">
+        <label for="hybridEncKey">암호화된 AES 키 (Base64)</label>
+        <textarea id="hybridEncKey" name="encryptedKeyBase64" th:text="${encryptedKeyBase64}" placeholder="Base64 암호화된 AES 키"></textarea>
+        <label for="hybridIv">IV (Base64)</label>
+        <input type="text" id="hybridIv" name="ivBase64" th:value="${ivBase64}" placeholder="Base64 IV">
+        <label for="hybridCipherText">암호문 (Base64)</label>
+        <textarea id="hybridCipherText" name="cipherTextBase64" th:text="${cipherTextBase64}" placeholder="Base64 암호문"></textarea>
+        <label for="hybridPrivateKey">내 RSA 개인키 (Base64)</label>
+        <textarea id="hybridPrivateKey" name="privateKeyBase64" th:text="${privateKeyBase64}" placeholder="Base64 개인키"></textarea>
+        <button type="submit">복호화</button>
+      </form>
+      <div class="result" th:if="${decrypted}">
+        <div class="result-label">원문</div>
+        <div class="result-value mono" th:text="${decrypted}"></div>
+      </div>
+    </section>
+  </div>
+</main>
+<footer class="app-footer">PKIXOps Crypto Sample — 학습·테스트용 샘플입니다.</footer>
+</body>
+</html>

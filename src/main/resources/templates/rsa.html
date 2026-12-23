@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RSA - PKIXOps Crypto Sample</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments/layout :: nav}"></div>
+<main class="container">
+  <h1>RSA</h1>
+  <p class="sub">RSA-OAEP(SHA-256)로 키를 생성하고 암호화·복호화합니다. RSA는 평문 길이 제한이 커서(2048bit 기준 약 190바이트) 짧은 메시지에만 쓰고, 큰 데이터는 Hybrid 방식을 쓰세요.</p>
+
+  <div th:if="${error}" class="banner error" th:text="${error}"></div>
+
+  <section class="card">
+    <h2>1. 키 생성</h2>
+    <form th:action="@{/rsa/generate-key}" method="post">
+      <label for="keyBits">키 길이(bit)</label>
+      <select id="keyBits" name="keyBits">
+        <option th:each="bits : ${keyBitsOptions}" th:value="${bits}" th:text="${bits}"
+                th:selected="${bits == keyBits}"></option>
+      </select>
+      <button type="submit">RSA 키 쌍 생성</button>
+    </form>
+    <div th:if="${keyPair}">
+      <div class="result">
+        <div class="result-label">공개키 (Base64, X.509)</div>
+        <div class="result-value mono" th:text="${keyPair.publicKeyBase64}"></div>
+      </div>
+      <div class="result">
+        <div class="result-label">개인키 (Base64, PKCS#8)</div>
+        <div class="result-value mono" th:text="${keyPair.privateKeyBase64}"></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="grid">
+    <section class="card">
+      <h2>2. 암호화</h2>
+      <form th:action="@{/rsa/encrypt}" method="post">
+        <label for="rsaPlainText">원문</label>
+        <textarea id="rsaPlainText" name="plainText" th:text="${plainText}" placeholder="암호화할 텍스트(짧게)"></textarea>
+        <label for="rsaPublicKey">공개키 (Base64)</label>
+        <textarea id="rsaPublicKey" name="publicKeyBase64" th:text="${publicKeyBase64}" placeholder="Base64 공개키"></textarea>
+        <button type="submit">암호화</button>
+      </form>
+      <div class="result" th:if="${cipherTextBase64}">
+        <div class="result-label">암호문 (Base64)</div>
+        <div class="result-value mono" th:text="${cipherTextBase64}"></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>3. 복호화</h2>
+      <form th:action="@{/rsa/decrypt}" method="post">
+        <label for="rsaCipherText">암호문 (Base64)</label>
+        <textarea id="rsaCipherText" name="cipherTextBase64" th:text="${decryptCipherTextBase64}" placeholder="Base64 암호문"></textarea>
+        <label for="rsaPrivateKey">개인키 (Base64)</label>
+        <textarea id="rsaPrivateKey" name="privateKeyBase64" th:text="${privateKeyBase64}" placeholder="Base64 개인키"></textarea>
+        <button type="submit">복호화</button>
+      </form>
+      <div class="result" th:if="${decrypted}">
+        <div class="result-label">원문</div>
+        <div class="result-value mono" th:text="${decrypted}"></div>
+      </div>
+    </section>
+  </div>
+</main>
+<footer class="app-footer">PKIXOps Crypto Sample — 학습·테스트용 샘플입니다.</footer>
+</body>
+</html>
