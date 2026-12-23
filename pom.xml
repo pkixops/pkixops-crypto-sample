@@ -28,6 +28,12 @@
 	</scm>
 	<properties>
 		<java.version>21</java.version>
+		<!-- spring-boot-starter-parent가 maven.compiler.release를 java.version으로 자동 설정하는데,
+		     release 기반 컴파일은 일부 배포판 JDK에서 ct.sym 누락으로 "release version 21 not supported"가
+		     나므로, release를 비우고 source/target을 직접 지정해 우회한다. -->
+		<maven.compiler.release></maven.compiler.release>
+		<maven.compiler.source>${java.version}</maven.compiler.source>
+		<maven.compiler.target>${java.version}</maven.compiler.target>
 	</properties>
 	<dependencies>
 		<dependency>
@@ -61,17 +67,6 @@
 			<plugin>
 				<groupId>org.springframework.boot</groupId>
 				<artifactId>spring-boot-maven-plugin</artifactId>
-			</plugin>
-			<plugin>
-				<groupId>org.apache.maven.plugins</groupId>
-				<artifactId>maven-compiler-plugin</artifactId>
-				<configuration>
-					<!-- release 대신 source/target 사용: 일부 배포판의 JDK에서 ct.sym이 누락돼
-					     "release version 21 not supported" 오류가 나는 것을 회피한다. -->
-					<release/>
-					<source>${java.version}</source>
-					<target>${java.version}</target>
-				</configuration>
 			</plugin>
 		</plugins>
 	</build>
