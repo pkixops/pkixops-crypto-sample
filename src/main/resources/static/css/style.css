@@ -52,11 +52,16 @@ code, .mono { font-family: var(--mono); font-size: 12.5px; word-break: break-all
   color: var(--muted); padding: 0 10px 6px;
 }
 .sidebar a {
-  display: block; padding: 8px 10px; border-radius: 7px; color: var(--text);
-  font-weight: 600; font-size: 13px; margin: 1px 0;
+  display: flex; align-items: center; justify-content: space-between; padding: 8px 10px; border-radius: 7px;
+  color: var(--text); font-weight: 600; font-size: 13px; margin: 1px 0;
 }
 .sidebar a:hover { background: var(--bg); text-decoration: none; }
 .sidebar a.active { background: var(--accent); color: #fff; }
+.badge-new {
+  display: inline-block; padding: 1px 6px; border-radius: 999px; background: var(--danger);
+  color: #fff; font-size: 10px; font-weight: 700; letter-spacing: 0.03em; line-height: 1.5;
+}
+.sidebar a.active .badge-new { background: #fff; color: var(--accent); }
 
 .container { flex: 1 1 auto; min-width: 0; padding: 28px 24px 70px; }
 h1 { font-size: 22px; margin: 0 0 6px; }

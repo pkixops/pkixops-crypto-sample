@@ -6,6 +6,8 @@
   <div class="lang-switch">
     <a href="?lang=ko" th:classappend="${#locale.language == 'ko'} ? 'active'">한국어</a>
     <a href="?lang=en" th:classappend="${#locale.language == 'en'} ? 'active'">English</a>
+    <a href="?lang=zh" th:classappend="${#locale.language == 'zh'} ? 'active'">中文</a>
+    <a href="?lang=ja" th:classappend="${#locale.language == 'ja'} ? 'active'">日本語</a>
   </div>
 </header>
 
@@ -30,8 +32,14 @@
   </div>
   <div class="sidebar-group">
     <div class="sidebar-group-title" th:text="#{nav.group.pqc}">PQC</div>
-    <a th:href="@{/pqc/mlkem}" th:classappend="${active == 'pqc-mlkem'} ? 'active'" th:text="#{nav.pqc.mlkem}">ML-KEM</a>
-    <a th:href="@{/pqc/mldsa}" th:classappend="${active == 'pqc-mldsa'} ? 'active'" th:text="#{nav.pqc.mldsa}">ML-DSA</a>
+    <a th:href="@{/pqc/mlkem}" th:classappend="${active == 'pqc-mlkem'} ? 'active'">
+      <span th:text="#{nav.pqc.mlkem}">ML-KEM</span>
+      <span class="badge-new">NEW</span>
+    </a>
+    <a th:href="@{/pqc/mldsa}" th:classappend="${active == 'pqc-mldsa'} ? 'active'">
+      <span th:text="#{nav.pqc.mldsa}">ML-DSA</span>
+      <span class="badge-new">NEW</span>
+    </a>
   </div>
   <div class="sidebar-group">
     <div class="sidebar-group-title" th:text="#{nav.group.migration}">JDK Migration</div>

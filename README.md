@@ -1,6 +1,6 @@
 # pkixops-crypto-sample
 
-Spring Boot 4.2.1 + Maven + Thymeleaf 기반 암호 알고리즘 테스트 벤치. 좌측 사이드바에서 JCA(JDK 내장) / Bouncy Castle / JDK Migration 세 묶음을 골라 우측에서 바로 돌려본다.
+Spring Boot 4.2.1 + Maven + Thymeleaf 기반 암호 알고리즘 테스트 벤치. 좌측 사이드바에서 JCA(JDK 내장) / Bouncy Castle / PQC / JDK Migration / U2L 다섯 묶음을 골라 우측에서 바로 돌려본다.
 
 ## 요구 사항
 - Java 17 이상 (Maven 설치는 필요 없음 — 포함된 Maven Wrapper가 Apache Maven 3.10.2를 자동으로 받아 사용)
@@ -12,7 +12,7 @@ mvnw.cmd spring-boot:run
 # macOS / Linux
 ./mvnw spring-boot:run
 ```
-브라우저에서 http://localhost:8080 을 연다.
+브라우저에서 http://localhost:9999 를 연다.
 
 ## 테스트 / 빌드
 ```bash

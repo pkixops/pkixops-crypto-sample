@@ -11,7 +11,7 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 import org.springframework.web.servlet.i18n.CookieLocaleResolver;
 import org.springframework.web.servlet.i18n.LocaleChangeInterceptor;
 
-/** 쿠키에 언어를 저장해 다음 방문에도 유지한다. ?lang=ko / ?lang=en 로 바꾼다. */
+/** 쿠키에 언어를 저장해 다음 방문에도 유지한다. ?lang=ko / en / zh / ja 로 바꾼다. */
 @Configuration
 public class WebConfig implements WebMvcConfigurer {
 

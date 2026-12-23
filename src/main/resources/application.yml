@@ -1,0 +1,5 @@
+spring:
+  application:
+    name: pkixops-crypto-sample
+server:
+  port: 9999
