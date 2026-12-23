@@ -62,6 +62,17 @@
 				<groupId>org.springframework.boot</groupId>
 				<artifactId>spring-boot-maven-plugin</artifactId>
 			</plugin>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-compiler-plugin</artifactId>
+				<configuration>
+					<!-- release 대신 source/target 사용: 일부 배포판의 JDK에서 ct.sym이 누락돼
+					     "release version 21 not supported" 오류가 나는 것을 회피한다. -->
+					<release/>
+					<source>${java.version}</source>
+					<target>${java.version}</target>
+				</configuration>
+			</plugin>
 		</plugins>
 	</build>
 
